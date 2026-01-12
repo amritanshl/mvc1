@@ -1,0 +1,143 @@
+﻿@model List<mvc1.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee Directory";
+}
+<h2>@ViewData["CompanyName"]</h2>
+<h3>@ViewBag.ShowData</h3>
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<div class="dark-theme-wrapper py-5">
+    <div class="container">
+        <h2 class="text-light mb-4 fw-bold">Employee Directory</h2>
+        @{
+            var employee = ViewData["Employee"] as mvc1.Models.Employee;
+        }
+        <div class="row g-4">
+            @foreach (var emp in Model)
+            {
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <div class="employee-card @(emp.Salary > 55000 ? "high-salary-border" : "")">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="badge bg-dark-soft mb-2">ID: @emp.Id</span>
+                                    <h3 class="h5 text-white mb-1">@emp.Name</h3>
+                                    <p class="text-secondary small mb-0">@emp.Department</p>
+                                </div>
+                                <span class="material-icons text-primary-google">account_circle</span>
+                            </div>
+
+                            @if (emp.Salary > 55000)
+                            {
+                                <div class="mt-3 high-salary-alert">
+                                    <span class="material-icons me-1">trending_up</span>
+                                    High Salary Tier
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <hr class="my-5 border-secondary" />
+
+        <h2 class="text-light mb-4 fw-bold">Index Tracker</h2>
+        <div class="index-grid">
+            @for (int i = 0; i < 1000; i++)
+            {
+                <div class="index-item" data-aos="zoom-in" data-aos-delay="@(i % 50)">
+                    @i
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Dark Theme Palette */
+    :root {
+        --google-dark-bg: #202124;
+        --google-card-bg: #2d2e31;
+        --google-blue: #8ab4f8;
+        --google-green: #81c995;
+    }
+
+    body {
+        background-color: var(--google-dark-bg);
+    }
+
+    .dark-theme-wrapper {
+        color: #e8eaed;
+    }
+
+    /* Card Styling */
+    .employee-card {
+        background: var(--google-card-bg);
+        border: 1px solid #3c4043;
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: transform 0.2s, box-shadow 0.2s;
+        height: 100%;
+    }
+
+        .employee-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+
+    .high-salary-border {
+        border-left: 4px solid var(--google-green);
+    }
+
+    .high-salary-alert {
+        display: flex;
+        align-items: center;
+        color: var(--google-green);
+        font-size: 0.85rem;
+        font-weight: 500;
+        background: rgba(129, 201, 149, 0.1);
+        padding: 8px 12px;
+        border-radius: 6px;
+    }
+
+    .bg-dark-soft {
+        background-color: #3c4043;
+        color: #bdc1c6;
+    }
+
+    .text-primary-google {
+        color: var(--google-blue);
+    }
+
+    /* Index Grid */
+    .index-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        gap: 10px;
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+
+    .index-item {
+        background: #3c4043;
+        color: #bdc1c6;
+        text-align: center;
+        padding: 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+    }
+</style>
+
+@section Scripts {
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 600,
+            once: true
+        });
+    </script>
+}
